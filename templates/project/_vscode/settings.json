@@ -1,0 +1,10 @@
+{
+    // Cross-compile IntelliSense: both clangd and the Microsoft C/C++
+    // extension read the compilation database that CMake generates in
+    // the build directory.
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build",
+        "--query-driver=**/m68k-neogeo-elf-*"
+    ],
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json"
+}

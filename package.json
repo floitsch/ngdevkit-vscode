@@ -1,0 +1,138 @@
+{
+    "name": "ngdevkit-vscode",
+    "displayName": "ngdevkit - Neo-Geo Development",
+    "description": "Develop Neo-Geo ROMs with ngdevkit: project scaffolding, CMake builds and emulator launch from VS Code.",
+    "version": "0.0.1",
+    "publisher": "ngdevkit",
+    "license": "LGPL-3.0-or-later",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/dciabrin/ngdevkit-vscode"
+    },
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "keywords": [
+        "neo-geo",
+        "neogeo",
+        "ngdevkit",
+        "m68k",
+        "retro",
+        "homebrew"
+    ],
+    "main": "./out/extension.js",
+    "activationEvents": [
+        "workspaceContains:cmake/NGDevKit.cmake",
+        "workspaceContains:cmake/NGDevKitProject.cmake"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "ngdevkit.newProject",
+                "category": "ngdevkit",
+                "title": "New Project..."
+            },
+            {
+                "command": "ngdevkit.doctor",
+                "category": "ngdevkit",
+                "title": "Doctor - Check Toolchain"
+            },
+            {
+                "command": "ngdevkit.configure",
+                "category": "ngdevkit",
+                "title": "Configure (CMake)"
+            },
+            {
+                "command": "ngdevkit.build",
+                "category": "ngdevkit",
+                "title": "Build"
+            },
+            {
+                "command": "ngdevkit.run",
+                "category": "ngdevkit",
+                "title": "Run in Emulator"
+            },
+            {
+                "command": "ngdevkit.selectRunTarget",
+                "category": "ngdevkit",
+                "title": "Select Run Target"
+            },
+            {
+                "command": "ngdevkit.clean",
+                "category": "ngdevkit",
+                "title": "Clean"
+            }
+        ],
+        "configuration": {
+            "title": "ngdevkit",
+            "properties": {
+                "ngdevkit.devkitPath": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "Install prefix of ngdevkit (the directory containing `bin/m68k-neogeo-elf-gcc`), for installs that are not in `PATH` — for example an extracted nightly tarball. `<prefix>/bin` is prepended to `PATH` and `<prefix>/{lib,share}/pkgconfig` to `PKG_CONFIG_PATH` for all ngdevkit commands.",
+                    "scope": "machine-overridable"
+                },
+                "ngdevkit.buildDirectory": {
+                    "type": "string",
+                    "default": "build",
+                    "description": "CMake build directory, relative to the workspace folder."
+                },
+                "ngdevkit.cmakePath": {
+                    "type": "string",
+                    "default": "cmake",
+                    "description": "Path to the cmake executable."
+                },
+                "ngdevkit.generator": {
+                    "type": "string",
+                    "default": "",
+                    "description": "CMake generator to use (for example \"Ninja\"). Empty uses CMake's default."
+                },
+                "ngdevkit.configureArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "markdownDescription": "Extra arguments passed to CMake at configure time, for example `-DAES_BIOS=/path/to/bios.zip`."
+                }
+            }
+        },
+        "taskDefinitions": [
+            {
+                "type": "ngdevkit"
+            }
+        ],
+        "problemMatchers": [
+            {
+                "name": "ngdevkit-gcc",
+                "owner": "ngdevkit",
+                "source": "gcc",
+                "fileLocation": [
+                    "autoDetect",
+                    "${workspaceFolder}/build"
+                ],
+                "pattern": {
+                    "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(?:fatal\\s+)?(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            }
+        ]
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -w -p ./",
+        "vscode:prepublish": "npm run compile"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.90.0",
+        "typescript": "^5.5.0"
+    }
+}
